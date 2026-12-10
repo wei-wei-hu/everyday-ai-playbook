@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build with AI: AI Agent Instructions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+
+/* Layout: an infographic poster — light-to-charcoal ground, a ruled grid of cells with lime header bars, dark area labels, dark footer band. Single deliberate light look. */
+:root {
+  --ground-top: #F1F1F1;
+  --ground-mid: #C9CCCD;
+  --ground-low: #2A3134;
+  --ink: #111416;
+  --cell: #E7E8E8;
+  --rule: #FFFFFF;
+  --lime: #9BD45C;
+  --lime-soft: #C6E3A6;
+  --c-work: #7FC3EE;  --s-work: #C9E5F7;
+  --c-time: #F4C04B;  --s-time: #F9DFA0;
+  --c-decide: #B5A6F0; --s-decide: #DAD2F7;
+  --c-life: #9BD45C;  --s-life: #C6E3A6;
+  --c-goals: #F49AAB; --s-goals: #F9CCD4;
+  --accent: var(--lime); --accent-soft: var(--lime-soft);
+  --navy: #26246B;
+  --chip: #1C2326;
+  --chip-ink: #FFFFFF;
+  --muted: #4A5154;
+  --footer: #1B2124;
+  --footer-ink: #F2F3F3;
+  --strip: #E9EAEA;
+  --prompt-bg: #FFFFFF;
+  --ph-bg: #E3F4CF;
+  --ph-fg: #2D4A0E;
+  --scrim: rgba(17, 20, 22, .5);
+  --f-light: "Poppins", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --f-heavy: "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--ground-low); }
+body {
+  background: linear-gradient(180deg, var(--ground-top) 0%, var(--ground-mid) 38%, #8E9496 70%, var(--ground-low) 100%);
+  color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+}
+body.locked { overflow: hidden; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+svg.lucide { width: 1em; height: 1em; flex: none; }
+
+.wrap {
+  max-width: 1340px; margin: 0 auto;
+  padding-left: max(clamp(16px, 6vw, 80px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 6vw, 80px), env(safe-area-inset-right, 0px));
+  padding-block: 48px 0;
+}
+
+/* Title block */
+header { display: grid; gap: 18px; padding: 0 clamp(4px, 2.5vw, 34px) 34px; }
+h1 { line-height: .98; }
+h1 .light { display: block; font-family: var(--f-light); font-weight: 300; font-size: clamp(30px, 5vw, 62px); letter-spacing: -0.005em; }
+h1 .heavy { display: block; font-family: var(--f-heavy); font-weight: 400; font-size: clamp(42px, 8.4vw, 106px); letter-spacing: -0.035em; margin-top: 6px; }
+.dek { font-size: clamp(17px, 2vw, 21px); font-weight: 600; }
+.byline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.byline .by { font-weight: 700; font-size: 16px; margin-right: 4px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; text-decoration: none;
+  color: var(--chip-ink); background: var(--chip); border-radius: 3px; padding: 6px 12px 6px 10px;
+}
+.pill:hover { background: var(--navy); }
+.pill svg { width: 15px; height: 15px; }
+.how { font-size: 14.5px; font-weight: 600; color: var(--muted); }
+
+/* Areas */
+.areas { display: grid; gap: 22px; }
+.area { display: grid; }
+.area-label {
+  display: flex; align-items: stretch; gap: 0; background: var(--chip); color: var(--chip-ink); flex-wrap: wrap;
+}
+.area-label .n {
+  background: var(--accent); color: var(--ink); font-family: var(--f-heavy); font-size: 22px;
+  min-width: 56px; display: grid; place-items: center; padding: 8px 12px;
+}
+.area-label h2 { font-family: var(--f-body); font-weight: 800; font-size: clamp(18px, 2.2vw, 23px); padding: 12px 16px 12px 18px; align-self: center; }
+.area-label .tag { font-weight: 500; font-size: 15px; opacity: .78; padding: 12px 18px 12px 0; align-self: center; margin-left: auto; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 4px; background: var(--rule); padding: 4px; border-top: 0;
+}
+.tile {
+  appearance: none; border: 0; font: inherit; color: inherit; text-align: center; cursor: pointer;
+  background: var(--cell); padding: 0; display: grid; grid-template-rows: auto 1fr; min-width: 0;
+}
+.tile .bar {
+  background: var(--accent); padding: 13px 12px; font-weight: 800; font-size: 16.5px; line-height: 1.22;
+  display: grid; place-items: center; min-height: 66px; text-wrap: balance;
+}
+.tile .body { padding: 18px 16px 18px; display: grid; gap: 12px; justify-items: center; align-content: start; }
+.tile .ico { color: var(--navy); font-size: 50px; display: inline-flex; }
+.tile .ico svg { stroke-width: 1.3; }
+.tile .sub {
+  background: var(--chip); color: var(--chip-ink); font-weight: 800; font-size: 13px; letter-spacing: .02em;
+  padding: 5px 10px; border-radius: 2px;
+}
+.tile ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.tile .open { font-size: 13px; font-weight: 800; color: var(--navy); display: inline-flex; gap: 4px; align-items: center; margin-top: 2px; letter-spacing: .02em; text-transform: uppercase; }
+.grid > .tile { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.tile:hover .bar, .tile:focus-visible .bar { filter: brightness(.93); }
+.tile:hover { background: #DFE1E1; }
+.tile:hover .open svg { transform: translateX(3px); }
+.tile .open svg { transition: transform .15s ease; }
+
+/* Closing cells reuse the grid */
+.closing { margin-top: 22px; }
+.closing .grid { --n: 2; }
+.cellx { background: var(--cell); display: grid; grid-template-rows: auto 1fr; }
+.cellx .bar { background: #FFFFFF; padding: 13px 16px; font-weight: 800; font-size: 18px; text-align: center; }
+.cellx .body { padding: 20px 24px 24px; display: grid; gap: 12px; align-content: start; font-weight: 500; font-size: 15.5px; }
+.cellx ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.cellx li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; font-weight: 600; }
+.cellx li b { width: 28px; height: 28px; border-radius: 50%; background: var(--chip); color: var(--chip-ink); display: grid; place-items: center; font-size: 13px; }
+.cellx .pull { font-weight: 800; font-size: 18px; line-height: 1.35; color: var(--navy); }
+
+/* Footer band */
+.footer { background: var(--footer); color: var(--footer-ink); margin-top: 22px; }
+.footer-inner {
+  max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: clamp(20px, 6vw, 80px); flex-wrap: wrap;
+  padding: 26px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px));
+}
+.footer a { color: inherit; text-decoration: none; font-family: var(--f-light); font-size: 19px; }
+.footer a:hover { text-decoration: underline; }
+.mark { border-left: 2px solid var(--footer-ink); border-bottom: 2px solid var(--footer-ink); padding: 4px 12px 6px; display: grid; line-height: 1.05; position: relative; }
+.mark::before { content: ""; position: absolute; left: -2px; top: 0; width: 60%; height: 2px; background: var(--footer-ink); }
+.mark small { font-size: 12px; letter-spacing: .14em; font-weight: 600; padding-top: 6px; }
+.mark strong { font-family: var(--f-heavy); font-size: 22px; letter-spacing: -0.03em; font-weight: 400; }
+.mark em { font-style: normal; font-size: 12px; letter-spacing: .14em; font-weight: 600; text-align: right; }
+.strip { background: var(--strip); color: var(--ink); text-align: center; font-size: 15px; font-weight: 500; padding: 14px max(16px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+
+/* Detail panel */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 40; opacity: 0; transition: opacity .2s ease; }
+.scrim.on { opacity: 1; }
+.panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(760px, 100%); background: var(--cell);
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  transform: translateX(100%); transition: transform .25s ease; box-shadow: -20px 0 50px -20px rgba(0,0,0,.45);
+}
+.panel.on { transform: none; }
+.panel-top {
+  display: flex; align-items: stretch; background: var(--chip); color: var(--chip-ink);
+  padding-top: env(safe-area-inset-top, 0px); padding-right: env(safe-area-inset-right, 0px);
+}
+.panel-top .n { background: var(--accent); color: var(--ink); font-family: var(--f-heavy); font-size: 20px; min-width: 56px; display: grid; place-items: center; }
+.panel-top .t { padding: 13px 16px; font-weight: 700; font-size: 15px; align-self: center; }
+.iconbtn {
+  margin: 8px 10px 8px auto; appearance: none; border: 0; background: transparent; color: var(--chip-ink);
+  width: 38px; height: 38px; display: grid; place-items: center; cursor: pointer; font-size: 20px;
+}
+.iconbtn:hover { background: rgba(255,255,255,.12); }
+.panel-body { overflow-y: auto; min-height: 0; padding: 0 max(0px, env(safe-area-inset-right, 0px)) 28px 0; overscroll-behavior: contain; }
+.panel-body > .d-bar { background: var(--accent); padding: 18px 24px; display: grid; gap: 4px; }
+.panel-body > .inner { padding: 22px 24px 0; }
+.panel-body > .inner > * + * { margin-top: 20px; }
+.d-bar .num { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.d-bar h2 { font-weight: 800; font-size: clamp(22px, 3.2vw, 28px); line-height: 1.15; }
+.panel-foot { display: flex; justify-content: space-between; gap: 10px; background: var(--rule); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) 16px; }
+.navbtn {
+  appearance: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--chip-ink); background: var(--chip);
+  border: 0; border-radius: 3px; padding: 9px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 48%;
+}
+.navbtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.navbtn:hover { background: var(--navy); }
+.navbtn[disabled] { visibility: hidden; }
+.label { font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--navy); display: block; margin-bottom: 4px; }
+.block { display: grid; gap: 10px; min-width: 0; }
+.block p, .pair p { font-size: 16px; font-weight: 500; }
+.prompt { background: var(--prompt-bg); border: 4px solid var(--rule); min-width: 0; }
+.prompt-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; background: var(--accent-soft); }
+.prompt-bar .label { margin: 0; color: var(--ink); }
+.copy {
+  font-family: var(--f-body); font-weight: 800; font-size: 14px; background: var(--chip); color: var(--chip-ink);
+  border: 0; border-radius: 3px; padding: 7px 14px; cursor: pointer; min-width: 92px; display: inline-flex; gap: 6px; align-items: center; justify-content: center;
+}
+.copy:hover { background: var(--navy); }
+.prompt pre { margin: 0; padding: 16px; font-family: var(--f-mono); font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; word-wrap: break-word; color: var(--ink); }
+.ph { background: var(--ph-bg); color: var(--ph-fg); border-radius: 2px; padding: 0 3px; }
+.lead { color: var(--muted); font-style: italic; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--rule); padding: 4px; }
+.pair.one { grid-template-columns: 1fr; }
+.pair > div { background: var(--cell); padding: 14px 16px; min-width: 0; display: grid; gap: 8px; align-content: start; }
+.useful { font-size: 15.5px; font-weight: 500; color: var(--muted); }
+.useful strong { color: var(--ink); }
+.table-wrap { overflow-x: auto; background: var(--rule); padding: 4px; }
+table { border-collapse: separate; border-spacing: 0 4px; width: 100%; font-size: 14.5px; min-width: 440px; }
+th, td { text-align: left; padding: 9px 12px; vertical-align: top; background: var(--cell); font-weight: 500; }
+th { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; background: var(--accent-soft); }
+td:first-child { background: var(--chip); color: var(--chip-ink); font-weight: 800; white-space: nowrap; }
+
+@media (max-width: 980px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .areas .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .area-label .tag { margin-left: 0; padding: 0 18px 12px 74px; flex-basis: 100%; }
+}
+@media (max-width: 620px) {
+  .closing .grid { grid-template-columns: 1fr; }
+  .pair { grid-template-columns: 1fr; }
+  .tile ul { display: none; }
+  .tile .bar { font-size: 15px; min-height: 76px; padding: 10px 8px; }
+  .tile .ico { font-size: 40px; }
+  .area-label .tag { padding-left: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
+.cta { justify-self: start; background: var(--chip); color: var(--chip-ink); font-weight: 700; font-size: 16px; padding: 8px 14px; max-width: 100%; }
+.cta a { color: var(--chip-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.cta a:hover { color: #C9E5F7; }
+.strip a { color: inherit; font-weight: 700; }
+.howto { margin-top: 22px; }
+.howto .grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+.path { background: var(--cell); display: grid; grid-template-rows: auto 1fr; }
+.path .bar { background: #FFFFFF; padding: 12px 14px; font-weight: 800; font-size: 16px; text-align: center; display: grid; place-items: center; }
+.path .body { padding: 16px 16px 18px; display: grid; align-content: start; justify-items: center; }
+.path ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.path li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-weight: 600; font-size: 15px; }
+.path li b { width: 24px; height: 24px; border-radius: 50%; background: var(--chip); color: var(--chip-ink); display: grid; place-items: center; font-size: 12px; }
+.path .steps { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.path .arrow { color: var(--muted); font-weight: 700; }
+.step { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 14px; color: var(--ink); background: var(--accent); padding: 6px 10px; border-radius: 2px; }
+.step:hover { filter: brightness(.93); }
+@media (max-width: 980px) { .howto .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .howto .grid { grid-template-columns: 1fr; } }
+
+/* Agent playbook additions */
+.eyebrow-chip { justify-self: start; background: var(--chip); color: var(--chip-ink); font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; }
+.flow { margin-bottom: 22px; }
+.flow .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.fcell { background: var(--cell); padding: 14px 10px 16px; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.fcell .ico { color: var(--navy); font-size: 30px; display: inline-flex; }
+.fcell b { font-size: 15px; font-weight: 800; }
+.fcell span { font-size: 13px; color: var(--muted); font-weight: 500; }
+.agents .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.acard { appearance: none; border: 0; font: inherit; color: inherit; text-align: center; cursor: pointer; background: var(--cell); padding: 0; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.acard .bar { background: var(--accent); padding: 14px 12px; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.acard .bar .num { font-family: var(--f-heavy); font-size: 18px; }
+.acard .body { padding: 18px 18px 20px; display: grid; gap: 12px; justify-items: center; align-content: start; }
+.acard .ico { color: var(--navy); font-size: 50px; display: inline-flex; }
+.acard .ico svg { stroke-width: 1.3; }
+.acard p { font-size: 14.5px; font-weight: 600; line-height: 1.35; max-width: 34ch; }
+.wchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.wchips span { background: var(--chip); color: var(--chip-ink); font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 2px; }
+.acard .open { font-size: 13px; font-weight: 800; color: var(--navy); display: inline-flex; gap: 4px; align-items: center; letter-spacing: .02em; text-transform: uppercase; }
+.agents .grid > .acard { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.acard:hover { background: #DFE1E1; }
+.acard:hover .bar { filter: brightness(.95); }
+.back { margin-top: 22px; }
+.back a { display: block; background: var(--cell); border: 4px solid var(--rule); padding: 18px 20px; text-decoration: none; color: var(--ink); font-weight: 700; text-align: center; }
+.back a:hover { background: #DFE1E1; }
+.back a b { color: var(--navy); }
+/* panel content */
+.sec-h { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.sec-h .k { background: var(--chip); color: var(--chip-ink); font-family: var(--f-heavy); font-size: 13px; min-width: 28px; height: 28px; display: grid; place-items: center; }
+.sec-h h3 { font-size: 17px; font-weight: 800; }
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; background: var(--rule); padding: 4px; }
+.stages div { background: var(--prompt-bg); padding: 10px; display: grid; gap: 4px; align-content: start; }
+.stages b { font-size: 13px; font-weight: 800; }
+.stages b i { font-style: normal; background: var(--accent); padding: 1px 5px; margin-right: 4px; }
+.stages span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.plats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: var(--rule); padding: 4px; }
+.plats div { background: var(--prompt-bg); padding: 10px 12px; font-size: 14px; }
+.plats b { display: block; font-weight: 800; margin-bottom: 2px; }
+.note { font-size: 13px; color: var(--muted); font-style: italic; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: var(--accent-soft); font-weight: 700; font-size: 13.5px; padding: 5px 10px; }
+.steps-ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-weight: 500; }
+.approval { background: var(--chip); color: var(--chip-ink); padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: 15px; }
+.approval .ico { color: var(--accent); font-size: 20px; display: inline-flex; padding-top: 2px; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checklist li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-weight: 500; }
+.checklist li::before { content: "✓"; background: var(--accent); width: 20px; height: 20px; display: grid; place-items: center; font-weight: 800; font-size: 12px; }
+.ftag { background: var(--chip); color: var(--accent); font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; }
+.dash { background: #FFFFFF; border: 1px dashed var(--muted); padding: 14px; display: grid; gap: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: var(--rule); }
+.tiles div { background: var(--chip); color: var(--chip-ink); padding: 12px 8px; display: grid; justify-items: center; gap: 2px; }
+.tiles b { font-family: var(--f-heavy); font-size: 30px; color: var(--accent); line-height: 1; }
+.tiles span { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.attn { display: grid; gap: 8px; }
+.attn > div { border-left: 4px solid var(--accent); padding: 4px 0 4px 10px; display: grid; gap: 2px; }
+.attn b { font-weight: 800; font-size: 15px; }
+.attn span { font-size: 14px; color: var(--muted); }
+.orch { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.orch > div:not(.o-arrow) { width: 100%; padding: 10px 12px; display: grid; gap: 2px; }
+.orch b { font-weight: 800; }
+.orch span { font-size: 13px; }
+.o-you { background: var(--chip); color: var(--chip-ink); }
+.o-pm { background: var(--accent); }
+.o-agents { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px !important; padding: 0 !important; }
+.o-agents span { background: var(--accent-soft); border: 1px solid var(--accent); padding: 8px 4px; font-weight: 700; font-size: 12.5px; }
+.o-reg { background: #FFFFFF; border: 2px solid var(--chip); }
+.o-arrow { color: var(--muted); font-weight: 800; line-height: 1; }
+.stat3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--rule); padding: 4px; }
+.stat3 div { padding: 10px; display: grid; gap: 4px; align-content: start; background: #FFFFFF; border-top: 5px solid; }
+.stat3 .s0 { border-color: #3E9B63; } .stat3 .s1 { border-color: #E2A33A; } .stat3 .s2 { border-color: #C8473F; }
+.stat3 b { font-weight: 800; } .stat3 span { font-size: 13.5px; color: var(--muted); }
+@media (max-width: 620px) { .tiles, .o-agents { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .stat3 { grid-template-columns: 1fr; } }
+.stages.many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dels { display: grid; gap: 4px; background: var(--rule); padding: 4px; }
+.dels div { background: var(--prompt-bg); padding: 10px 12px; display: grid; gap: 3px; border-left: 5px solid var(--accent); }
+.dels b { font-weight: 800; } .dels span { font-size: 14px; color: var(--muted); }
+.feat { margin-top: 26px; border: 4px solid var(--rule); }
+.feat-bar { background: var(--chip); color: var(--chip-ink); padding: 12px 16px; display: grid; gap: 2px; }
+.feat-bar span { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.feat-bar h3 { font-size: 20px; font-weight: 800; }
+.feat-body { padding: 16px; display: grid; gap: 18px; background: var(--prompt-bg); }
+.feat-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; }
+.feat-steps li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 2px 10px; }
+.feat-steps li::before { content: counter(s); grid-row: span 2; background: var(--accent); width: 24px; height: 24px; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.feat-steps b { font-weight: 800; }
+.feat-steps span { color: var(--muted); font-size: 14.5px; }
+.sample { background: #FFFFFF; border: 1px dashed var(--muted); padding: 14px; display: grid; gap: 8px; font-size: 14.5px; }
+.sample-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sample-head span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.wtable td:first-child { white-space: normal; }
+.cfg td:first-child { width: 110px; }
+@media (max-width: 980px) { .agents .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stages { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .stages.many { grid-template-columns: 1fr; } .agents .grid { grid-template-columns: 1fr; } .flow .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plats { grid-template-columns: 1fr; } .stages { grid-template-columns: 1fr; } }
+@media print {
+  @page { margin: 0.3in; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap, .footer, .strip { zoom: 0.52; }
+  .wchips, .ftag { display: none !important; }
+  .wrap { max-width: none; padding: 10px 24px 0; }
+  .how, .byline, .acard .open, .scrim, .panel, .back { display: none !important; }
+  .agents .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .flow .grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .area-label .tag { margin-left: auto !important; padding: 12px 18px 12px 0 !important; flex-basis: auto !important; }
+  .agents, .flow { break-inside: avoid; }
+}
+
+
+/* ===== Build with AI additions (same system: ruled cells, colored header bars, dark labels) ===== */
+section { margin-top: 22px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.toolbar .lbl { font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+.tbtn { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 14px; color: var(--ink); background: var(--cell); padding: 7px 12px; border-radius: 2px; }
+.tbtn:hover { background: #DFE1E1; }
+.tbtn[aria-pressed="true"] { background: var(--chip); color: var(--chip-ink); }
+.toolnote { font-size: 14px; font-weight: 600; color: var(--muted); }
+.toolnote code, .tbl code { font-family: var(--f-mono); font-size: 12.5px; background: var(--ph-bg); color: var(--ph-fg); padding: 1px 5px; }
+
+.sits .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sit { appearance: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; background: var(--cell); padding: 0; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.sit .bar { background: var(--lime); padding: 12px 14px; font-weight: 800; font-size: 16px; line-height: 1.25; display: flex; align-items: center; gap: 10px; min-height: 58px; }
+.sit .bar .ico { font-size: 22px; display: inline-flex; color: var(--ink); }
+.sit .body { padding: 12px 14px 14px; display: grid; gap: 8px; align-content: start; }
+.sit .body p { font-size: 14px; font-weight: 500; color: var(--muted); }
+.sit .wchips { justify-content: flex-start; }
+.sit:hover { background: #DFE1E1; }
+.sit[aria-pressed="true"] { outline: 3px solid var(--navy); outline-offset: -3px; }
+.sit[aria-pressed="true"] .bar { background: var(--chip); color: var(--chip-ink); }
+.sit[aria-pressed="true"] .bar .ico { color: var(--lime); }
+
+/* flowchart */
+.fwrap { background: var(--rule); padding: 4px; }
+.fchart { background: var(--cell); padding: 22px clamp(12px, 3vw, 34px) 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); column-gap: 30px; row-gap: 30px; }
+.fn { grid-column: 1; position: relative; }
+.fn:not(:first-child)::before { content: ""; position: absolute; left: 50%; top: -30px; height: 30px; border-left: 3px solid var(--ink); }
+.fn:not(:first-child)::after { content: ""; position: absolute; left: calc(50% - 6px); top: -9px; border: 6px solid transparent; border-top-color: var(--ink); border-bottom: 0; }
+.yl { position: absolute; top: -26px; left: calc(50% + 10px); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--chip); color: var(--lime); padding: 1px 6px; }
+.term { background: var(--chip); color: var(--chip-ink); text-align: center; font-weight: 800; font-size: 15px; padding: 12px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.term .ico { color: var(--lime); font-size: 18px; display: inline-flex; }
+.fstep { background: #FFFFFF; border: 4px solid var(--rule); box-shadow: 0 0 0 1px #D5D8D9; }
+.fstep .bar { padding: 10px 14px; font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.fstep .bar small { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--chip); color: var(--chip-ink); padding: 2px 6px; }
+.fstep .bd { padding: 10px 14px 12px; display: grid; gap: 8px; }
+.fstep .bd p { font-size: 14px; font-weight: 500; color: var(--muted); }
+.dec { background: #FFFFFF; border: 3px solid var(--ink); padding: 11px 12px; text-align: center; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.dec .q { flex: none; width: 26px; height: 26px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-family: var(--f-heavy); font-size: 14px; }
+.side { grid-column: 2; align-self: center; position: relative; border: 2px dashed var(--muted); background: #FFFFFF; padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.side::before { content: ""; position: absolute; left: -32px; top: 50%; width: 30px; border-top: 2px dashed var(--muted); }
+.side .lab { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 1px 6px; margin-right: 6px; background: var(--chip); color: var(--lime); }
+.side .lab.no { background: var(--c-goals); color: var(--ink); }
+.side .back2 { display: block; margin-top: 6px; font-weight: 800; font-size: 12.5px; color: var(--navy); text-transform: uppercase; letter-spacing: .04em; }
+.fchips { display: flex; flex-wrap: wrap; gap: 5px; }
+.fc { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 12.5px; line-height: 1.25; background: var(--chip); color: var(--chip-ink); padding: 5px 9px; border-radius: 2px; text-align: left; }
+.fc:hover { background: var(--navy); }
+
+/* guardrails */
+.guard .inner { background: var(--rule); padding: 4px; }
+.guard .prompt { border: 0; }
+.guard .opt { background: var(--cell); padding: 12px 16px; display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 15px; cursor: pointer; }
+.guard .opt input { width: 18px; height: 18px; accent-color: var(--ink); }
+
+/* library */
+.lib .acard .bar { font-size: 16.5px; min-height: 62px; text-wrap: balance; line-height: 1.22; }
+.lib .acard p { max-width: 38ch; }
+.filterbar { background: var(--chip); color: var(--chip-ink); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px 10px 16px; font-weight: 700; margin-bottom: 4px; }
+.filterbar b { color: var(--lime); }
+.filterbar button { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 13px; background: var(--lime); color: var(--ink); padding: 6px 10px; border-radius: 2px; }
+.acard.flash { animation: fl 1.6s ease; }
+@keyframes fl { 0%, 45% { outline: 4px solid var(--navy); outline-offset: -4px; } 100% { outline: 0 solid transparent; } }
+
+
+/* cover tiles + flow boxes */
+.lib .areas { display: grid; gap: 22px; }
+.tile p.why { font-size: 14px; font-weight: 600; line-height: 1.35; max-width: 32ch; }
+.tile .sub { background: var(--accent); color: var(--ink); }
+.fchips { display: grid; gap: 5px; }
+.fbox { appearance: none; border: 0; cursor: pointer; font: inherit; color: var(--ink); text-align: left; background: var(--cell); border-left: 6px solid var(--accent); padding: 9px 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; line-height: 1.25; }
+.fbox .ico { color: var(--navy); display: inline-flex; font-size: 17px; }
+.fbox:hover { background: var(--accent); }
+.fbox svg:last-child { width: 15px; height: 15px; color: var(--muted); }
+.howto .path .step { text-align: center; }
+
+.tbl td:first-child { white-space: normal; }
+.panel-note { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+
+@media (max-width: 980px) {
+}
+@media (max-width: 620px) {
+  .sits .grid { grid-template-columns: 1fr; }
+  .fchart { grid-template-columns: minmax(0, 1fr); padding-inline: 12px; }
+  .side { grid-column: 1; margin: -14px 0 0 30px; }
+  .side::before { left: -20px; top: -18px; width: 18px; height: calc(50% + 18px); border-top: 0; border-left: 2px dashed var(--muted); border-bottom: 2px dashed var(--muted); }
+  .fstep .bar { font-size: 15px; }
+  .dec { font-size: 14px; }
+}
+
+/* Guide bar shared across the playbook */
+.guides { display: flex; flex-wrap: wrap; gap: 4px; background: var(--rule); padding: 4px; margin: 0 0 30px; }
+.guides a { flex: 1 1 150px; text-decoration: none; color: var(--ink); background: var(--cell); padding: 9px 12px; display: grid; gap: 1px; line-height: 1.2; }
+.guides a small { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.guides a b { font-size: 14.5px; font-weight: 800; }
+.guides a:hover { background: #DFE1E1; }
+.guides a[aria-current="page"] { background: var(--chip); color: var(--chip-ink); }
+.guides a[aria-current="page"] small { color: var(--lime); }
+.guides a.home { flex: 0 1 auto; }
+.eyebrow-chip { justify-self: start; background: var(--chip); color: var(--chip-ink); font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="guides" aria-label="Everyday AI Playbook guides">
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/" class="home"><small>Everyday</small><b>AI Playbook</b></a>
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/prompts/"><small>Guide 1 · Prompts</small><b>25 Practical Ways to Use AI</b></a>
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/agents/"><small>Guide 2 · Agents</small><b>12 Practical AI Agents</b></a>
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/build/" aria-current="page"><small>Guide 3 · Build</small><b>Build with AI</b></a>
+  </nav>
+  <header>
+    <span class="eyebrow-chip">Everyday AI Playbook · Guide 3</span>
+    <h1><span class="light">Build with AI</span><span class="heavy">AI Agent Instructions</span></h1>
+    <p class="dek">Hand an AI coding agent a clear job, with scope, steps, approval points and a way to check the result. Works with Codex, GitHub Copilot, Cursor, Claude Code and Gemini CLI.</p>
+    <div class="byline"><span class="by">By Weiwei Hu</span>
+      <a class="pill" href="https://www.linkedin.com/in/weiweihu" target="_blank" rel="noopener"><i data-lucide="linkedin"></i>LinkedIn</a>
+      <a class="pill" href="https://github.com/wei-wei-hu/everyday-ai-playbook" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+      <a class="pill" href="https://wei-wei-hu.github.io/everyday-ai-playbook/agents/">← 12 Practical AI Agents</a></div>
+    <p class="how">Follow the flow and tap any box to open its agent instruction. Pick your tool first, and every instruction adapts to it.</p>
+    <div class="toolbar" id="tools" role="toolbar" aria-label="Choose your AI coding tool">
+      <span class="lbl">Your tool</span>
+      <button class="tbtn" data-t="any" aria-pressed="true">Any tool</button>
+      <button class="tbtn" data-t="codex" aria-pressed="false">Codex</button>
+      <button class="tbtn" data-t="copilot" aria-pressed="false">GitHub Copilot</button>
+      <button class="tbtn" data-t="cursor" aria-pressed="false">Cursor</button>
+      <button class="tbtn" data-t="claude" aria-pressed="false">Claude Code</button>
+      <button class="tbtn" data-t="gemini" aria-pressed="false">Gemini CLI</button>
+    </div>
+    <p class="toolnote" id="toolnote"></p>
+  </header>
+
+
+
+  <section aria-label="The flow behind every build">
+    <div class="area-label"><span class="n" style="background:#FFFFFF">→</span><h2>The flow behind every build</h2><span class="tag">Tap any box to open its instruction</span></div>
+    <div class="fwrap"><div class="fchart" id="flow">
+      <div class="fn"><div class="term"><span class="ico"><i data-lucide="flag"></i></span>Start with a goal</div></div>
+
+      <div class="fn"><div class="fstep"><div class="bar" style="background:var(--c-work)"><small>Plan</small>Agree on the job</div><div class="bd"><p>Give the agent context, then a plan you approve.</p><div class="fchips" data-ids="1,0,3,4,2"></div></div></div></div>
+
+      <div class="fn"><div class="dec"><span class="q">?</span>Do you approve the plan?</div></div>
+      <div class="side"><span class="lab no">No</span>Ask for changes and review again<span class="back2">↺ Back to plan</span></div>
+
+      <div class="fn"><span class="yl">Yes</span><div class="fstep"><div class="bar" style="background:var(--c-time)"><small>Build</small>Build one small step</div><div class="bd"><p>One checkable change at a time.</p><div class="fchips" data-ids="5,6,7"></div></div></div></div>
+
+      <div class="fn"><div class="dec"><span class="q">?</span>Does this step work?</div></div>
+      <div class="side"><span class="lab no">No</span>Find the cause first<div class="fchips" style="margin-top:6px" data-ids="9"></div><span class="back2">↺ Back to build</span></div>
+
+      <div class="fn"><span class="yl">Yes</span><div class="dec"><span class="q">?</span>Any steps left?</div></div>
+      <div class="side"><span class="lab">Yes</span>Commit what works, then take the next step<span class="back2">↺ Back to build</span></div>
+
+      <div class="fn"><span class="yl">No</span><div class="fstep"><div class="bar" style="background:var(--c-decide)"><small>Check</small>Prove it's ready</div><div class="bd"><p>Look for risks, gaps and leftovers before users do.</p><div class="fchips" data-ids="8,10,11"></div></div></div></div>
+
+      <div class="fn"><div class="dec"><span class="q">?</span>Ready to ship?</div></div>
+      <div class="side"><span class="lab no">No</span>Fix the findings, then check again<span class="back2">↺ Back to check</span></div>
+
+      <div class="fn"><span class="yl">Yes</span><div class="fstep"><div class="bar" style="background:var(--c-goals)"><small>Ship</small>Package the work</div><div class="bd"><p>Leave a clean history anyone can review.</p><div class="fchips" data-ids="12"></div></div></div></div>
+
+      <div class="fn"><div class="dec"><span class="q">?</span>Will you do this again?</div></div>
+      <div class="side"><span class="lab">No</span>You're done<span class="back2">✓ Finished</span></div>
+
+      <div class="fn"><span class="yl">Yes</span><div class="fstep"><div class="bar" style="background:var(--c-life)"><small>Save</small>Keep what worked</div><div class="bd"><p>Make the checks automatic and the workflow reusable.</p><div class="fchips" data-ids="13,14"></div></div></div></div>
+
+      <div class="fn"><div class="term"><span class="ico"><i data-lucide="sparkles"></i></span>Faster and safer next time</div></div>
+    </div></div>
+  </section>
+
+
+
+  <section class="guard" aria-label="Guardrails">
+    <div class="area-label"><span class="n" style="background:var(--c-goals)"><i data-lucide="shield"></i></span><h2>Guardrails for any instruction</h2><span class="tag">Where the agent stops, and how it reports</span></div>
+    <div class="inner">
+      <div class="prompt"><div class="prompt-bar"><span class="label">Guardrail block</span><button class="copy" id="guardcopy"><i data-lucide="copy"></i>Copy</button></div><pre id="guardpre"></pre></div>
+      <label class="opt"><input type="checkbox" id="guardon" checked> Add these guardrails to every instruction I copy</label>
+    </div>
+  </section>
+
+
+  <section aria-label="Where each tool reads your rules">
+    <div class="area-label"><span class="n" style="background:#FFFFFF"><i data-lucide="file-cog"></i></span><h2>Where each tool reads your rules</h2><span class="tag">Most tools now read AGENTS.md</span></div>
+    <div class="table-wrap tbl"><table>
+      <thead><tr><th>Tool</th><th>Project instructions file</th><th>Planning before coding</th></tr></thead>
+      <tbody>
+        <tr><td>Any tool</td><td><code>AGENTS.md</code> at the repo root</td><td>Ask it to plan only and wait for your approval</td></tr>
+        <tr><td>OpenAI Codex</td><td><code>AGENTS.md</code></td><td>Ask for a plan first, or use its approval settings</td></tr>
+        <tr><td>GitHub Copilot</td><td><code>.github/copilot-instructions.md</code> or <code>AGENTS.md</code></td><td>Plan or ask mode before agent mode</td></tr>
+        <tr><td>Cursor</td><td><code>.cursor/rules/</code> or <code>AGENTS.md</code></td><td>Plan or ask mode before agent edits</td></tr>
+        <tr><td>Claude Code</td><td><code>CLAUDE.md</code>, which can reference <code>AGENTS.md</code></td><td>Plan mode</td></tr>
+        <tr><td>Gemini CLI</td><td><code>GEMINI.md</code>, or set it to read <code>AGENTS.md</code></td><td>Ask for a plan first</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="closing" aria-label="Habits and mistakes">
+    <div class="grid">
+      <div class="cellx"><div class="bar">Habits that make it work</div><div class="body"><ol>
+        <li><b>1</b><span>Pick the instruction for the moment you're in, instead of one giant request for the whole project.</span></li>
+        <li><b>2</b><span>Replace everything in <span class="ph">[BRACKETS]</span> with your own stack, data and goals.</span></li>
+        <li><b>3</b><span>Confirm each result before you move to the next step.</span></li>
+      </ol></div></div>
+      <div class="cellx"><div class="bar">Mistakes to avoid</div><div class="body">
+        <p><b>Sending the brackets as-is.</b> Unfilled placeholders make the agent guess your context, and you end up rewriting its answer.</p>
+        <p><b>Changing too much at once.</b> When one request touches many files, problems become hard to trace. Work in smaller steps and commit after each one that works.</p>
+        <p class="pull">Plan with the agent, build in small steps, and let nothing ship unchecked.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="back"><a href="https://wei-wei-hu.github.io/everyday-ai-playbook/">Explore all three guides <b>Back to the Everyday AI Playbook →</b></a></section>
+</div>
+
+<div class="footer"><div class="footer-inner">
+  <a href="https://www.linkedin.com/in/weiweihu" target="_blank" rel="noopener">in/weiweihu</a>
+  <div class="mark" aria-label="Everyday AI Playbook"><small>EVERYDAY</small><strong>AI PLAYBOOK</strong></div>
+  <a href="https://github.com/wei-wei-hu/everyday-ai-playbook" target="_blank" rel="noopener">github/everyday-ai-playbook</a>
+</div></div>
+<div class="strip">Created by Weiwei Hu · © 2026 · Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+  <div class="panel-top"><span class="n" id="p-n"></span><span class="t" id="p-area"></span>
+    <button class="iconbtn" type="button" id="p-close" aria-label="Close"><i data-lucide="x"></i></button></div>
+  <div class="panel-body" id="p-body"></div>
+  <div class="panel-foot">
+    <button class="navbtn" type="button" id="p-prev"><i data-lucide="arrow-left"></i><span></span></button>
+    <button class="navbtn" type="button" id="p-next"><span></span><i data-lucide="arrow-right"></i></button>
+  </div>
+</aside>
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--chip);color:var(--chip-ink);padding:10px 18px;font-weight:800;font-size:14px;z-index:60;transition:transform .25s"></div>
+
+<script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+<script>
+const TOOLS = {
+  any:{file:"AGENTS.md",skill:"a reusable instruction file (or saved command) in your tool",checks:"pre-commit hooks or your tool's automation settings",note:'Instructions use <code>AGENTS.md</code>, the shared format most tools read.'},
+  codex:{file:"AGENTS.md",skill:"a reusable skill that Codex can load",checks:"pre-commit hooks or Codex's approval and sandbox settings",note:'Codex reads <code>AGENTS.md</code> natively.'},
+  copilot:{file:".github/copilot-instructions.md",skill:"a reusable prompt file in .github/prompts/",checks:"pre-commit hooks or CI checks on every pull request",note:'Copilot reads <code>.github/copilot-instructions.md</code> and also <code>AGENTS.md</code>.'},
+  cursor:{file:".cursor/rules/project.mdc",skill:"a reusable rule or saved command in .cursor/",checks:"pre-commit hooks or Cursor's hooks settings",note:'Cursor reads <code>.cursor/rules/</code> and also <code>AGENTS.md</code>.'},
+  claude:{file:"CLAUDE.md",skill:"a Claude Code skill in .claude/skills/",checks:"Claude Code hooks in settings.json",note:'Claude Code reads <code>CLAUDE.md</code>, which can import <code>AGENTS.md</code>.'},
+  gemini:{file:"GEMINI.md",skill:"a reusable custom command for Gemini CLI",checks:"pre-commit hooks or Gemini CLI's settings",note:'Gemini CLI reads <code>GEMINI.md</code>, or <code>AGENTS.md</code> if you set it.'}
+};
+const STAGES = [
+ {id:"plan",tag:"Plan",desc:"Decide what you're building before any code exists",c:"var(--c-work)"},
+ {id:"build",tag:"Build",desc:"Working pieces, one safe step at a time",c:"var(--c-time)"},
+ {id:"check",tag:"Check",desc:"Find what's broken, risky or unused",c:"var(--c-decide)"},
+ {id:"ship",tag:"Ship",desc:"Package the work cleanly",c:"var(--c-goals)"},
+ {id:"save",tag:"Save",desc:"Make good habits automatic and reusable",c:"var(--c-life)"}
+];
+const ICONS = ["file-text","book-open","map","ruler","palette","list-ordered","plug","database","shield-check","bug","route","trash-2","git-branch","badge-check","repeat"];
+const SITS = [
+ {t:"I have an idea",d:"Shape it before any code gets written",ids:[0,3,4],i:"lightbulb"},
+ {t:"I'm starting a project",d:"Give the agent the context it needs",ids:[1,7,6],i:"folder-plus"},
+ {t:"I'm about to change code",d:"Agree on the approach first",ids:[2,5],i:"pencil-ruler"},
+ {t:"I need to connect a service",d:"APIs, tools and databases",ids:[6,7],i:"plug"},
+ {t:"Something broke",d:"Find the cause, then fix it",ids:[9,10],i:"bug"},
+ {t:"I'm getting ready to ship",d:"Check, tidy and package the work",ids:[8,10,11,12],i:"rocket"},
+ {t:"I keep repeating a task",d:"Make it automatic or reusable",ids:[13,14],i:"repeat"},
+ {t:"Show me everything",d:"Browse every instruction by stage",ids:null,i:"layout-grid"}
+];
+const P = [
+ {s:"plan",t:"Write a product brief",why:"Gives every later instruction one shared reference for what you're building and why.",
+  p:`Draft a product requirements brief for this feature.
+
+Feature: [WHAT IT DOES]
+Who uses it: [TARGET USERS]
+Tech stack: [YOUR STACK]
+
+Cover:
+- The problem and how we'll know it's solved
+- User stories, each with acceptance criteria
+- What's in the first release and what's left out
+- Data changes this feature needs
+- Edge cases and how failures should behave
+- Open questions I need to answer
+
+Keep it short and concrete, with no filler.
+Save it as docs/brief-[FEATURE].md so later instructions can point to it.`},
+ {s:"plan",t:"Create your project rules file",why:"Tells the AI how this specific codebase works, so it stops guessing your conventions.",
+  p:`Review this whole codebase, then write a project instructions file at {{FILE}}.
+
+Include:
+- A two-line summary of what this project is
+- Tech stack, with the versions that matter
+- Commands to [RUN / BUILD / TEST / LINT]
+- How the code is organized and why
+- Conventions you can see in the existing code
+- Rules I never want broken without asking: [YOUR NON-NEGOTIABLES]
+- Traps a new developer would likely fall into
+
+Write rules as short instructions. Include only what is true for this repo.
+If you're unsure about a rule, ask me instead of inventing one.`},
+ {s:"plan",t:"Plan before you code",why:"Separates thinking from doing, so you approve the approach before any file changes.",
+  p:`Plan only. Don't write or change any code yet.
+
+Task: [DESCRIBE THE TASK]
+Constraints: [DEADLINE / STACK / AREAS TO AVOID]
+
+1. List every file this task touches, with a line on what each does today
+2. Describe current behavior and the behavior we want
+3. Offer two or three approaches with honest tradeoffs: effort, risk, and how much could break
+4. Recommend one and explain why briefly
+5. Break it into small steps, each with its own way to verify it
+6. List risks and how to roll back each one
+7. Flag anything touching [LOGIN / PAYMENTS / LIVE DATA] for my explicit sign-off
+
+Then stop and wait for my approval before editing anything.`},
+ {s:"plan",t:"Write the spec first",why:"Makes the spec the source of truth, so the code has something clear to match.",
+  p:`Before we build, write a spec for: [FEATURE]
+Context: [WHO NEEDS IT AND WHY NOW]
+
+Spec format:
+- Behavior as given / when / then, covering the normal path, edge cases and failures
+- API contract: inputs, outputs, error formats, status codes
+- Data: schema changes and migrations needed
+- Screen states: loading, empty, error, success
+- Out of scope: what this spec deliberately leaves out
+- An acceptance checklist I can verify item by item
+
+Once I approve the spec, build exactly what it says. If something forces a change, pause, update the spec, get my OK, then continue.`},
+ {s:"plan",t:"Create a UI & UX brief",why:"Settles look, flow and behavior up front, so screens come out consistent.",
+  p:`Write a UI and UX design brief for: [SCREEN OR FLOW]
+
+Audience: [WHO USES IT]
+Brand: [COLORS / FONTS / FEEL]
+
+Include:
+- The user's path through the flow, step by step
+- Layout for each screen: hierarchy, spacing, how it adapts to mobile
+- Every component and its states: hover, empty, error, loading
+- Type and color tokens
+- Motion: what moves, how long, and how it eases
+- Accessibility requirements
+
+Draw inspiration from [PRODUCTS YOU ADMIRE], and keep the design original.`},
+ {s:"build",t:"Turn the plan into build steps",why:"Keeps the app working after every step, so a problem is always easy to locate.",
+  p:`Create a build sequence for: [APPROVED SPEC OR BRIEF]
+
+Rules:
+- Order the steps so the app still builds and runs after each one
+- For each step: files touched, what changes, how I confirm it works
+- Flag any step that adds a migration or a new dependency
+- Tackle the biggest unknowns first
+- Estimate each step's size: [S / M / L]
+
+Give me a numbered list I can run one step at a time. Wait for my "go" before each step.`},
+ {s:"build",t:"Connect an outside tool or API",why:"Adds an integration safely, with secrets protected and only the access you need.",
+  p:`Connect this project to: [SERVICE OR API]
+What I need it to do: [JOBS TO BE DONE]
+
+1. First check for an official or well-maintained connector (an MCP server, SDK or plugin) and name your source
+2. If one exists: give the exact install steps and a config scoped to this project
+3. If not: build a minimal one with clear functions, auth, error handling and typed responses
+4. Include only the capabilities I'll use: [LIST]
+5. Load secrets from [ENVIRONMENT VARIABLES]; never write keys into config or code
+6. Prove the connection by making one call end to end and showing me the result
+7. Describe each capability in one line in {{FILE}} so future sessions know when to use it`},
+ {s:"build",t:"Set up your database",why:"Gets schema, migrations and access rules right before data starts piling up.",
+  p:`Connect this app to [DATABASE, e.g. Postgres / Supabase / MySQL].
+
+- Choose the client library that fits this stack and say why in one line
+- Name the environment variables and add them to .env.example; never commit actual values
+- Design tables for [ENTITIES] with types, relationships, and indexes for [FREQUENT QUERIES]
+- Write and run the migrations, and show me how to roll back each one
+- Create one typed data-access helper per table, with no raw SQL scattered through the UI
+- Add access rules or row-level security if this app is [MULTI-USER / MULTI-TENANT]
+- Add connection pooling if we run serverless
+
+Then test it: insert one row, read it back, and show me the output.`},
+ {s:"check",t:"Run a security review",why:"Catches leaked keys, open endpoints and unsafe inputs before someone else does.",
+  p:`Review this codebase for security problems. Look at it the way an attacker would.
+
+Focus on: [AUTH / PAYMENTS / USER DATA / WHOLE APP]
+
+Check for:
+- Secrets in code, config files or git history
+- Injection risks: SQL, scripts, commands, file paths
+- Missing login or permission checks on routes and APIs
+- Users being able to see or change other users' data
+- Missing input validation on anything users send
+- Outdated dependencies with known vulnerabilities
+- Sensitive data showing up in logs or error messages
+
+Rank findings by severity with exact file and line. Fix the critical ones, then list the rest with an effort estimate.`},
+ {s:"check",t:"Debug from evidence",why:"Stops guess-and-patch fixes by tracing the cause before touching code.",
+  p:`Help me debug this. Don't guess.
+
+Error: [PASTE THE FULL ERROR AND STACK TRACE]
+When it happens: [STEPS TO REPRODUCE]
+
+1. Read the stack trace and open the files involved
+2. Describe expected versus actual behavior in one line each
+3. List likely causes, most likely first
+4. Test each cause with logs or a small check, and show me the evidence
+5. Fix the root cause rather than the symptom
+6. Search for the same problem elsewhere in the code
+7. Add a test that fails before the fix and passes after
+8. Explain briefly why it broke and how the fix prevents a repeat`},
+ {s:"check",t:"Test the full user journey",why:"Proves the app works the way users experience it, across screens and systems.",
+  p:`Write end-to-end tests for: [CORE USER FLOWS]
+Test tool: [PLAYWRIGHT / CYPRESS / YOUR TOOL]
+
+- Cover the main paths first: [SIGN-UP / CHECKOUT / KEY ACTION]
+- Test what the user sees, not internal implementation details
+- Use stable selectors such as roles and labels
+- Include failure paths: bad input, network errors, expired sessions
+- Keep each test independent, with its own setup and cleanup
+- Add screenshots or traces when a test fails
+
+Run the suite, show me the results, and fix anything failing. Tell me which flows are still untested.`},
+ {s:"check",t:"Remove unused code",why:"Shrinks the codebase so the AI (and you) read less noise on every future task.",
+  p:`Find and remove dead code in: [WHOLE REPO / SPECIFIC FOLDER]
+
+Look for:
+- Unused files, exports, functions and components
+- Code that can never run, including large commented-out blocks
+- Dependencies in the package file that nothing imports
+- Feature flags that are permanently on or off
+- Duplicate logic that should be merged
+- Unused styles and assets
+
+Before deleting anything, confirm it isn't referenced anywhere, including dynamic imports and string references. Remove in small batches and run [BUILD AND TESTS] after each one. List anything you're unsure about instead of deleting it.`},
+ {s:"ship",t:"Write clean commits",why:"Leaves a history anyone can read, review and roll back.",
+  p:`Turn my current changes into clean commits.
+
+Convention: [CONVENTIONAL COMMITS / YOUR FORMAT]
+
+- Split unrelated changes into separate commits
+- Use the format type(scope): summary, for example feat, fix, refactor, docs or test
+- Keep the subject short and in the imperative ("add", "fix")
+- Explain why in the body, not only what changed
+- Reference the ticket: [TICKET ID]
+- Never mix a refactor with a behavior change
+- Never commit [SECRETS / .ENV FILES / GENERATED FILES]
+
+Show me the plan, files per commit and messages, before committing anything.`},
+ {s:"save",t:"Add automatic quality checks",why:"Makes formatting, linting and safety rules run on their own, so nobody has to remember them.",
+  p:`Set up automatic checks that run whenever code changes in this project.
+
+Stack: [LANGUAGE + PACKAGE MANAGER]
+Use: {{CHECKS}}
+
+- After each edit: run [FORMATTER / LINTER / TYPE CHECK] and report failures
+- Before changes are saved to protected areas: block edits to [PROTECTED FILES OR FOLDERS]
+- Before each commit: run [TESTS] and stop the commit if they fail
+- Notify me via [CHANNEL] when a check needs my attention
+
+Keep each check fast and focused on one job. Explain what each check does and show me one firing so I know it works.`},
+ {s:"save",t:"Turn a repeated task into a reusable instruction",why:"Captures a workflow once so the AI runs it the same way every time.",
+  p:`I do this task often: [DESCRIBE THE TASK AND ITS STEPS]
+
+Turn it into {{SKILL}}.
+
+Include:
+- A short name and a description of when to use it, with the phrases that should trigger it
+- Numbered steps the AI can follow exactly, using my conventions
+- One complete example of good input and output
+- What it should ask me before acting
+- What "done" looks like
+
+Then test it on a sample: run it, compare the result with how I'd do it by hand, and refine it until they match.`}
+];
+const GUARD = `GUARDRAILS
+- Stop and ask me before: deleting files or data, adding paid services, changing [LOGIN / PAYMENTS / LIVE DATA], or pushing to shared branches.
+- Never send messages, spend money, or touch anything outside this project without my explicit approval.
+- If a tool, file, permission or command is unavailable, tell me exactly what blocked you. Never report something as done unless you have confirmed it worked.
+- When you finish, report: what you changed, which files, how you verified it, anything still open, and the decisions you need from me.`;
+
+let tool="any", cur=0;
+const FLOW=[1,0,3,4,2,5,6,7,9,8,10,11,12,13,14];
+const SMAP=Object.fromEntries(STAGES.map(s=>[s.id,s]));
+const BANDS=[{t:"Plan",d:"Decide what you're building before any code exists",c:"var(--c-work)",s:["plan"],i:"map"},
+ {t:"Build",d:"Working pieces, one safe step at a time",c:"var(--c-time)",s:["build"],i:"hammer"},
+ {t:"Check",d:"Find what's broken, risky or unused",c:"var(--c-decide)",s:["check"],i:"search-check"},
+ {t:"Ship & save",d:"Package the work and make good habits automatic",c:"var(--c-goals)",s:["ship","save"],i:"rocket"}];
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function text(p){const T=TOOLS[tool];return p.replaceAll("{{FILE}}",T.file).replaceAll("{{SKILL}}",T.skill).replaceAll("{{CHECKS}}",T.checks);}
+function html(p){const T=TOOLS[tool];return esc(p).replace(/\[[^\]]+\]/g,m=>`<span class="ph">${m}</span>`)
+  .replaceAll("{{FILE}}",`<b>${esc(T.file)}</b>`).replaceAll("{{SKILL}}",`<b>${esc(T.skill)}</b>`).replaceAll("{{CHECKS}}",`<b>${esc(T.checks)}</b>`);}
+function full(i){const t=text(P[i].p);return document.getElementById("guardon").checked?t+"\n\n"+GUARD:t;}
+const icons=()=>{try{lucide.createIcons();}catch(e){}};
+
+
+/* flow boxes */
+document.querySelectorAll("#flow .fchips").forEach(c=>{c.innerHTML=c.dataset.ids.split(",").map(i=>`<button class="fbox" type="button" data-open="${i}" style="--accent:${SMAP[P[i].s].c}"><span class="ico"><i data-lucide="${ICONS[i]}"></i></span><span class="tt">${P[i].t}</span><i data-lucide="arrow-right"></i></button>`).join("");});
+
+function renderTool(){document.getElementById("toolnote").innerHTML=TOOLS[tool].note;document.getElementById("guardpre").innerHTML=html(GUARD);}
+renderTool();
+
+document.getElementById("tools").addEventListener("click",e=>{
+  const b=e.target.closest(".tbtn");if(!b)return;
+  document.querySelectorAll(".tbtn").forEach(x=>x.setAttribute("aria-pressed","false"));
+  b.setAttribute("aria-pressed","true");tool=b.dataset.t;renderTool();
+  if(!document.getElementById("panel").hidden) openPanel(cur,true);
+});
+
+/* panel */
+const panel=document.getElementById("panel"),scrim=document.getElementById("scrim");
+function openPanel(i,keep){
+  cur=+i;const x=P[cur],st=SMAP[x.s],ord=FLOW,k=ord.indexOf(cur);
+  const pn=document.getElementById("p-n");pn.textContent=st.tag.charAt(0);pn.style.background=st.c;
+  document.getElementById("p-area").textContent=st.tag+" · "+st.desc;
+  document.getElementById("p-body").innerHTML=`<div class="d-bar" style="background:${st.c}"><span class="num">AI agent instruction</span><h2 id="d-title">${x.t}</h2></div>
+   <div class="inner">
+    <div class="block"><span class="label">Why it matters</span><p>${x.why}</p></div>
+    <div class="prompt"><div class="prompt-bar"><span class="label">Copy-ready instructions</span><button class="copy" data-copy="${cur}"><i data-lucide="copy"></i>Copy</button></div><pre>${html(x.p)}</pre></div>
+    <p class="panel-note">${document.getElementById("guardon").checked?"The guardrail block is added when you copy. You can switch this off in the Guardrails section.":"Guardrails are off. Turn them on in the Guardrails section to add them when you copy."}</p>
+   </div>`;
+  const prev=document.getElementById("p-prev"),next=document.getElementById("p-next");
+  prev.disabled=k<=0;next.disabled=k<0||k>=ord.length-1;
+  if(k>0){prev.querySelector("span").textContent=P[ord[k-1]].t;prev.dataset.i=ord[k-1];}
+  if(k>=0&&k<ord.length-1){next.querySelector("span").textContent=P[ord[k+1]].t;next.dataset.i=ord[k+1];}
+  if(!keep){panel.hidden=false;scrim.hidden=false;requestAnimationFrame(()=>{panel.classList.add("on");scrim.classList.add("on");});document.body.classList.add("locked");}
+  document.getElementById("p-body").scrollTop=0;icons();
+}
+function closePanel(){panel.classList.remove("on");scrim.classList.remove("on");document.body.classList.remove("locked");setTimeout(()=>{panel.hidden=true;scrim.hidden=true;},250);}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-open]");if(!b||panel.contains(b))return;
+  openPanel(b.dataset.open);
+});
+document.getElementById("p-close").onclick=closePanel;scrim.onclick=closePanel;
+document.getElementById("p-prev").onclick=e=>openPanel(e.currentTarget.dataset.i,true);
+document.getElementById("p-next").onclick=e=>openPanel(e.currentTarget.dataset.i,true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)closePanel();});
+
+function copyText(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>toast("Select the text to copy it"));}
+document.getElementById("p-body").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b)copyText(full(b.dataset.copy),"Instructions copied");});
+document.getElementById("guardcopy").onclick=()=>copyText(GUARD,"Guardrails copied");
+let tt;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.transform="translateX(-50%) translateY(0)";clearTimeout(tt);tt=setTimeout(()=>t.style.transform="translateX(-50%) translateY(120px)",1800);}
+icons();
+</script>
+</body>
+</html>

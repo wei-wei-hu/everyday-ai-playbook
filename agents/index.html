@@ -340,19 +340,37 @@ td:first-child { background: var(--chip); color: var(--chip-ink); font-weight: 8
   .area-label .tag { margin-left: auto !important; padding: 12px 18px 12px 0 !important; flex-basis: auto !important; }
   .agents, .flow { break-inside: avoid; }
 }
+
+/* Guide bar shared across the playbook */
+.guides { display: flex; flex-wrap: wrap; gap: 4px; background: var(--rule); padding: 4px; margin: 0 0 30px; }
+.guides a { flex: 1 1 150px; text-decoration: none; color: var(--ink); background: var(--cell); padding: 9px 12px; display: grid; gap: 1px; line-height: 1.2; }
+.guides a small { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.guides a b { font-size: 14.5px; font-weight: 800; }
+.guides a:hover { background: #DFE1E1; }
+.guides a[aria-current="page"] { background: var(--chip); color: var(--chip-ink); }
+.guides a[aria-current="page"] small { color: var(--lime); }
+.guides a.home { flex: 0 1 auto; }
+.eyebrow-chip { justify-self: start; background: var(--chip); color: var(--chip-ink); font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; }
 </style>
 
 </head>
 <body>
 <div class="wrap">
+  <nav class="guides" aria-label="Everyday AI Playbook guides">
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/" class="home"><small>Everyday</small><b>AI Playbook</b></a>
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/prompts/"><small>Guide 1 · Prompts</small><b>25 Practical Ways to Use AI</b></a>
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/agents/" aria-current="page"><small>Guide 2 · Agents</small><b>12 Practical AI Agents</b></a>
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/build/"><small>Guide 3 · Build</small><b>Build with AI</b></a>
+  </nav>
   <header>
-    <span class="eyebrow-chip">Companion playbook</span>
+    <span class="eyebrow-chip">Everyday AI Playbook · Guide 2</span>
     <h1><span class="light">From AI Prompts to AI Agents</span><span class="heavy">12 Practical AI Agents</span></h1>
     <p class="dek">Set up AI agents that get everyday work done, with steps for ChatGPT, Claude, Gemini, and Microsoft Copilot.</p>
     <div class="byline"><span class="by">By Weiwei Hu</span>
       <a class="pill" href="https://www.linkedin.com/in/weiweihu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
       <a class="pill" href="https://github.com/wei-wei-hu/everyday-ai-playbook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
-      <a class="pill" href="https://wei-wei-hu.github.io/everyday-ai-playbook/">← 25 Practical Ways to Use AI</a></div>
+      <a class="pill" href="https://wei-wei-hu.github.io/everyday-ai-playbook/prompts/">← 25 Practical Ways to Use AI</a>
+      <a class="pill" href="https://wei-wei-hu.github.io/everyday-ai-playbook/build/">Next: Build with AI →</a></div>
     <p class="how">Tap any agent to see its setup.</p>
   </header>
 
@@ -361,12 +379,12 @@ td:first-child { background: var(--chip); color: var(--chip-ink); font-weight: 8
     <div class="grid" id="flow"></div>
   </section>
 
-  <section class="agents" aria-label="The nine agents">
+  <section class="agents" aria-label="The twelve agents">
     <div class="area-label"><span class="n" style="background:var(--lime)">12</span><h2>The agents</h2><span class="tag">Each runs several workflows</span></div>
     <div class="grid" id="agents"></div>
   </section>
 
-  <section class="back"><a href="https://wei-wei-hu.github.io/everyday-ai-playbook/">Start with prompts first? <b>Open 25 Practical Ways to Use AI Beyond Writing Emails →</b></a></section>
+  <section class="back"><a href="https://wei-wei-hu.github.io/everyday-ai-playbook/build/">Ready to build software with an AI agent? <b>Open Build with AI: AI Agent Instructions →</b></a></section>
 </div>
 
 <div class="footer"><div class="footer-inner">
