@@ -431,7 +431,7 @@ section { margin-top: 22px; }
   .dec { font-size: 14px; }
 }
 
-/* Guide bar shared across the playbook */
+/* Playbook bar shared across the site */
 .guides { display: flex; flex-wrap: wrap; gap: 4px; background: var(--rule); padding: 4px; margin: 0 0 30px; }
 .guides a { flex: 1 1 150px; text-decoration: none; color: var(--ink); background: var(--cell); padding: 9px 12px; display: grid; gap: 1px; line-height: 1.2; }
 .guides a small { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -445,14 +445,14 @@ section { margin-top: 22px; }
 </head>
 <body>
 <div class="wrap">
-  <nav class="guides" aria-label="Everyday AI Playbook guides">
+  <nav class="guides" aria-label="Everyday AI Playbook: three playbooks">
     <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/" class="home"><small>Everyday</small><b>AI Playbook</b></a>
-    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/prompts/"><small>Guide 1 · Prompts</small><b>25 Practical Ways to Use AI</b></a>
-    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/agents/"><small>Guide 2 · Agents</small><b>12 Practical AI Agents</b></a>
-    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/build/" aria-current="page"><small>Guide 3 · Build</small><b>Build with AI</b></a>
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/prompts/"><small>Playbook 1 · Prompts</small><b>25 Practical Ways to Use AI</b></a>
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/agents/"><small>Playbook 2 · Agents</small><b>12 Practical AI Agents</b></a>
+    <a href="https://wei-wei-hu.github.io/everyday-ai-playbook/build/" aria-current="page"><small>Playbook 3 · Build</small><b>Build with AI</b></a>
   </nav>
   <header>
-    <span class="eyebrow-chip">Everyday AI Playbook · Guide 3</span>
+    <span class="eyebrow-chip">Everyday AI Playbook · Playbook 3</span>
     <h1><span class="light">Build with AI</span><span class="heavy">AI Agent Instructions</span></h1>
     <p class="dek">Hand an AI coding agent a clear job, with scope, steps, approval points and a way to check the result. Works with Codex, GitHub Copilot, Cursor, Claude Code and Gemini CLI.</p>
     <div class="byline"><span class="by">By Weiwei Hu</span>
@@ -549,7 +549,7 @@ section { margin-top: 22px; }
     </div>
   </section>
 
-  <section class="back"><a href="https://wei-wei-hu.github.io/everyday-ai-playbook/">Explore all three guides <b>Back to the Everyday AI Playbook →</b></a></section>
+  <section class="back"><a href="https://wei-wei-hu.github.io/everyday-ai-playbook/">Explore all three playbooks <b>Back to the Everyday AI Playbook →</b></a></section>
 </div>
 
 <div class="footer"><div class="footer-inner">
@@ -863,6 +863,10 @@ document.getElementById("p-close").onclick=closePanel;scrim.onclick=closePanel;
 document.getElementById("p-prev").onclick=e=>openPanel(e.currentTarget.dataset.i,true);
 document.getElementById("p-next").onclick=e=>openPanel(e.currentTarget.dataset.i,true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)closePanel();});
+/* Deep links: #instruction-N opens the Nth box in the flow */
+function fromHash(){const m=/^#instruction-(\d+)$/.exec(location.hash);if(m&&FLOW[+m[1]-1]!==undefined)openPanel(FLOW[+m[1]-1]);}
+window.addEventListener("hashchange",fromHash);
+setTimeout(fromHash,0);
 
 function copyText(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>toast("Select the text to copy it"));}
 document.getElementById("p-body").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b)copyText(full(b.dataset.copy),"Instructions copied");});
