@@ -39,7 +39,7 @@
 #ww .xf{position:absolute;inset:0;pointer-events:none}
 #ww .fc{position:absolute;pointer-events:auto;display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border-radius:18px;background:var(--c);color:var(--ink)!important;text-decoration:none;box-shadow:0 0 0 1px rgba(20,20,30,.06),0 26px 44px -22px rgba(20,20,30,.45);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;overflow:hidden;transform-origin:50% 100%}
 #ww .fch{font:600 11.5px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;opacity:.65}
-#ww .fct{font:700 clamp(18px,1.9vw,25px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em}
+#ww .fct{font:700 clamp(16px,1.6vw,22px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em}
 #ww .fcd{font:400 13px/1.45 Inter,sans-serif;opacity:.8}
 #ww .fca{display:inline-flex;align-items:center;gap:7px;font:600 13px "Inter Tight",Inter,sans-serif;margin-top:2px}#ww .fca i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--c);font-size:12px}
 #ww .fc.rt{align-items:flex-end;text-align:right}#ww .fc.rt .fcart{right:auto;left:-14px}#ww .xc.mob .fc.rt{align-items:flex-start;text-align:left}#ww .fcart{position:absolute;right:-14px;bottom:-14px;width:46%;height:auto;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
@@ -157,9 +157,9 @@ const xc=document.getElementById('xc'),xdots=document.getElementById('xdots');
 function gLay(spread){const W=xc.clientWidth,mob=W<760;xc.classList.toggle('mob',mob);
  if(mob){xc.style.height='';gcs.forEach(c=>{c.style.cssText=c.style.cssText.replace(/(transform|width|height|left|z-index|opacity)[^;]*;/g,'')});xdots.innerHTML=gcs.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');return}
  xdots.innerHTML='';const xm=xc.querySelector('.xmid');const mh=xm.offsetHeight;const fanH=262;const H=Math.round(64+mh+24+fanH);xc.style.height=H+'px';
- const base=Math.min(250,W*.2),S=[1,.9,.9,.8,.8,.72,.72,.64,.64];let L=0,R=0;
+ const base=Math.min(250,(W-70)/6.02),S=[1,.9,.9,.8,.8,.72,.72,.64,.64];let L=0,R=0;
  gcs.forEach((c,i)=>{const lv=Math.ceil(i/2),side=i===0?0:(i%2?-1:1),sc=S[i]||.6,w=Math.round(base*sc),h=Math.round(w*1.22);
-  let cx;if(i===0){cx=0;L=-w/2;R=w/2}else if(side<0){cx=L-w/2+w*.24;L=cx-w/2}else{cx=R+w/2-w*.24;R=cx+w/2}
+  let cx;if(i===0){cx=0;L=-w/2;R=w/2}else if(side<0){cx=L-w/2+w*.18;L=cx-w/2}else{cx=R+w/2-w*.18;R=cx+w/2}
   const top=H-fanH+38+lv*26;c.style.width=w+'px';c.style.height=h+'px';c.style.left=(W/2+cx-w/2)+'px';c.style.top=top+'px';c.style.zIndex=100-lv*10;
   c._t='rotate('+(side*lv*4)+'deg)';c.classList.toggle('rt',side>0);c.style.transform=spread?c._t:'translateY(160px) '+c._t;c.style.opacity=spread?1:0})}
 gLay(false);requestAnimationFrame(()=>requestAnimationFrame(()=>{gcs.forEach((c,i)=>c.style.transitionDelay=(i*70)+'ms');gLay(true);setTimeout(()=>gcs.forEach(c=>c.style.transitionDelay=''),1700)}));
